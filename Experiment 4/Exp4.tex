@@ -5,9 +5,13 @@
 \author{Daire O'Brien - 24365676}
 \begin{document}
 \maketitle
+\section{Aim}
+    The aim of this experiment is to detect the showers caused by cosmic rays using a pair of scintillators and photo-multiplier tubes.
 \section{Background}
-    In 1910 German physicist Theodore Wulf, using a early form of ionized gas detector called an electrometer, discovered that the amount of radiation at the top of the Eiffel Tower was noticibly higher then at the bottom (Th. Wulf, 1910)$^{[1]}$. Using balloons to achive altitudes of around $\qty{9}{\km}$, other physicists found the rate of ionization was higher at higher altitudes. This led physicists to conclude that there was some source of radiation not coming from the Earth. \\
-    Later work by Bruno Rossi found that most of the rays consisted of alpha particles. Additionally, he also found that two of his Geiger counters triggered in a time span shorter then expected, especially across longer distances. This led him to conclude that the events he was detecting were broader showers of particles. (Bruno Rossi, 1934)$^{[2]}$. \\
+    In 1910 German physicist Theodore Wulf, using a early form of ionized gas detector called an electrometer, discovered that the amount of radiation at the top of the Eiffel Tower was noticibly higher then at the bottom (Th. Wulf, 1910)$^{[1]}$. Using balloons to achive altitudes of around $\qty{9}{\km}$, other physicists found the rate of ionization was higher at higher altitudes. This led physicists to conclude that there was some source of radiation not coming from the Earth.
+
+    Later work by Bruno Rossi found that most of the rays consisted of alpha particles. Additionally, he also found that two of his Geiger counters triggered in a time span shorter then expected, especially across longer distances. This led him to conclude that the events he was detecting were broader showers of particles. (Bruno Rossi, 1934)$^{[2]}$.
+
     Cosmic rays are high energy particles emitted from high energy events from local, galatic or intergalactic space. They typically consist of high energy particles, like protons or ionized atomic nuclei, or high energy photons. Because of their high energy the rays tend to not be fully deflected by the Earths magnetic field. If they hit an atom they can cause a cascade of other particles/radiation. This cascade can consist of 
         \begin{itemize}
             \item Electrons
@@ -18,12 +22,79 @@
             \item Neutrinos
             \item Other atoms
         \end{itemize}
-    (G. Matthiae, V. Verzi, 2015)$^{[4]}$.
+    (G. Matthiae, V. Verzi, 2015)$^{[4]}$ depending on the amount of energy in the incident ray. Cosmic rays can be created by a number of different events, from beign emitted from the sun to particles being ejected from supernovae to black hole mergers. Due to the relative rairity of the events, higher energy cosmic rays are less frequent and ultra high energy rays typically come from events outside of the Milky way.
+
+    \section{Method}
+        \begin{enumerate}
+            \item The power cords for the equipment were wired in.
+            \item The oscilloscope was turned on. 
+            \item A NIM pulser was used to test the oscilliscope by plugging it in through an acclimator.
+            \item The pulser was then plugged into one of the amplifier /descriminators. The ouput was plogged into the oscilliscope and the signal's properties was measured.
+            \item The PMT tubes were slowely powered up to $\qty{11.1}{kV}$ so they were not damaged. 
+            \item The PMT output was plogged directly into the oscilloscope to inspect the wave.
+            \item Both PMTs were then plugged into their respective amplifier/discriminator. The amplifiers were connected to the coinidence circuit and the circuits output plugged into a counter.
+            \item The discriminator adjust was tuned until a counts per second reading was obtained at around 13 CPS. 
+            \item The counter was set to count mode and was started alongside a stopwatch.
+            \item Once the counter reached 150 counts the stopwatch was stopped.
+            \item This was repeated for 5 angles from $90\degr$ from the horizontal to 0. 
+        \end{enumerate}
+    \section{Results}
+        \begin{table}[!h]
+            \centering
+            \begin{tabular}{|c|c|c|c|c|}
+                \hline 
+                Angle & Time [minutes, seconds] & Time [s] \\
+                \hline 
+                $\qty{90}{\degree}$ & 2 mins, 37.08 seconds & $\qty{157.08}{\s}$ \\
+                \hline 
+                $\qty{67}{\degree}$ & 3 mins, 13.12 seconds & $\qty{113.13}{\s}$ \\
+                \hline
+                $\qty{45}{\degree}$ & 5 mins 52.20 seconds & $\qty{352.2}{\degree}$ \\
+                \hline 
+                $\qty{24}{\degree}$ & 14 mins, 41.72 seconds & $\qty{881.72}{\s}$ \\
+                \hline
+                $\qty{0}{\degree}$ & 37 mins, 20.8 seconds & $\qty{2241.8}{\s}$ \\
+                \hline
+            \end{tabular}
+        \end{table}
+        248 degrees SW. 0.404
+        Solid angle: 1.818 Steradians
+        The solid angle was calculated by doing 
+            \[\theta = 2 \tan^{-1}\frac w d\]
+        where $w$ is the witdh of the scintillator and $d$ is the seperation between them.
+        \[\Omega = 2\pi \left(1 - \cos \frac \theta 2\right)\] \\~\\
+        \[2 \cdot \tan^{-1} \frac {\qty{0.1}{\m}}{\qty{0.404}{\m}} = \qty{0.91}{\radian}\]
+        \[2 \pi \left(1 - \cos \left(\frac {\qty{0.91}{\radian}} 2\right)\right) = \qty{0.652}{\steradian}\]
+    \section{Error analysis}
+        Error in the 150 counts: $\sqrt{150} = \pm 12.7$ \\
+        Error in the 162 count: $\sqrt{160} = \sqrt{12.72}$ \\
+        \[c = \text{Counts per sec per steradian}\]
+        \[\frac {\Delta c_{150}}{c_{150}} = \frac {\Delta \text{count}}{150} + 2\frac {\Delta d}{d} + \frac {\Delta t}{t}\]
+        \[\frac {\Delta c_{150}}{c_{150}} = \frac {1}{150} + 2 \frac {\qty{0.001}{\m}}{\qty{0.404}{\m}} + \frac {\qty{0.01}{\s}}{113.13} = 1.1\%\]
+        \[\frac {\Delta c_{162}}{c_{162}} = \frac {1}{162} + 2 \frac {\qty{0.001}{\m}}{\qty{0.404}{\m}} + \frac {\qty{0.01}{\s}}{113.13} = 1.1\%\]
+        This error was likely caused by a couple factors. 
+        \begin{enumerate}
+            \item The comparitevly low accuracy of the meter stick compared to the stop watch and frequency meter.
+            \item The time bewteen the meter hitting 150 and the stop watch being stopped depended on human reaction times. Had something been set up to automatically trigger the watch them accuracy could've been imporoved.
+        \end{enumerate}
+        
+    \section{Discussion}
+        \begin{itemize}
+            \item The long delay cable pushed one of the event signals far enough out of the coincidence window that it did not register.
+            \item A count number of $150$ was chosen as it balanced accuracy and time to reach that count. Had a higher count been chosen then the results would've been more accurate.
+            \item One of the things that potentially effected the results was the east-west effect, detailed in reference [5]. This would've resulted in higher readings as the telecope facing azmiuth decreased as it would've been facing further south-west.
+            \item The coincidence pulse ensures that some particle hitting one scintillator only doesn't trigger a count, only when it passes through both. 
+            \item Increasing the distance between the scintillators would reduce the angle subtended as the number of angles that a particle could pass through to hit both scintillators also reduces. Because this angle is smaller less events would be registered.
+            \item The angle of the telescope couldn't be determined accurately as the pin locking the structure in place blocked some of the graduations.
+        \end{itemize}
+\section{Conclusion}
+    Using two scintillator plates attatched to two photo-multiplier tubes the cascades caused by cosmic rays were successfully measured. The relation between the telescopes azimuth was found to be non-linearly proportional to the amount of counts per $s$ per $sr$.
 \section{References}
 \begin{enumerate}
     \item Th. Wuld, 1910, \emph{Beobachtungen \"uber die Strahlung hoher Durchdringgungsf\"ahigkeit auf dem Eiffelturm}, Physikalische Zeitschrift 11.1910. Accessed through https://digitalisate.sub.uni-hamburg.de/recherche
     \item B. Rossi, 1934, \emph{Misure sulla distribuzione angolare di intensita della radiazione penetrante all'Asmara}, Ricerca Scientifica, vol. 5
     \item J. Aublin, E. Parizot, 2018, \emph{Generalised 3D-reconstruction method of a dipole anisotropy in cosmic-ray distributions}, Astronomy \& Astrophysics
     \item G. Matthiae,  V. Verzi, 2015, \emph{The energy spectrum of cosmic rays at very high energy}, RIVISTA DEL NUOVO CIMENTO Vol. 38, N. 2
+    \item P. Lipari, 2000, \emph{The east–west effect for atmospheric neutrinos}
 \end{enumerate}
 \end{document}
