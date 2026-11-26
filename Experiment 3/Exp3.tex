@@ -6,13 +6,57 @@
 \begin{document}
 \maketitle
     \section{Background}
-        In an atom's ground state the electrons all occupy the lowest energy orbital (and thus the lowest energy sublevel and level) available. Each of the orbitals represent an area where there is a high probability of finding an electron, and are "occupied" by the electron having the quantum number corresponding to a given orbital. These orbitals make up parts of an atoms energy sub-levels which in turn make up parts of the atom's energy levels, i.e 
+        In an atom's ground state the electrons all occupy the lowest energy orbital (and thus the lowest energy sublevel and level) available. Each of the orbitals represent an area where there is a high probability of finding an electron, and are "occupied" by the electron having the quantum number corresponding to a given orbital. Each orbital can consist of a maxium 2 electrons of opposite spin. These orbitals make up parts of an atoms energy sub-levels which in turn make up parts of the atom's energy levels, i.e 
             \[1s^2_0 \ 2s^2_0 \ 2p_{-1}^2 \ 2p_{0}^2 \ 2p_{1}^2 \ 3s^2_0 \ 3p_{-1}^2 \ 3p_{0}^2 \ 3p_{1}^2 \ 4s_{0}^2 \ 3d_{-2}^1 \ 3d_{-1}^1 \ 3d_{0}^1 \ 3d_{1}^1 \ 3d_{2}^1\]
         (for cobalt) where $n = 1, 2, 3, 4, \dots$ is the energy level, $s, p, q, d, \dots$ are the sublevels and $\dots, X_{-2}, X_{-1}, X_{0}, X_{1}, X_{2}, \dots$ are the oribitals in a given sublevel. When an electron enters an excited state within an atom it'll move from it's orbital in the ground state to one with a higher energy, i.e
             \[1s_0^2 2s_0^0 \to 1s_0^1 2s_0^1\]
-        As this is not a stable state for the atom the electron moves back down to a lower level energy state. Because the energy levels are quantised this forces the electron to 
+        As this is not a stable state for the atom the electron moves back down to a lower level energy state. Because the energy levels are quantised the electron emits any excess energy as a photon, with it's wavelength corresponding to the energy difference between the levels it moved between. If the electron is supplied with too much energy then ionisation occurs, where the electron is ejected from the atom. (Jim Clarke, 2023)$^{[1]}$
+
+        Within this experiment we aim to determine the element within the ritical potentials tube by comparing the excitation energies of the gas with known values of helium and neon.
+    \section{Method}
+        \begin{enumerate}
+            \item The apparatus was wired according to the diagram.
+            \item The coarse voltage knob on the constant current power supply was set to half. It's current limit was slowly moved from $\qty{0}{\A}$ to $\qty{1.1}{\A}$. The $\qty{30}{\V}$ power supply was set to $\qty{12}{\V}$. The microvoltmeter was turned on.
+            \item The filament voltage was increased by $\qty{0.1}{\V}$. The deflection of the microvoltmeter was measured. This was repeated in $\qty{0.1}{\V}$ steps until the voltage was $\qty{28}{\V}$.
+            \item If a peak was discovered the voltage was increased in steps of $\qty{0.01}{\V}$ from $\pm\qty{0.05}{\V}$ around a possible peak, noting the deflection on the microvoltmeter.
+        \end{enumerate}
+    \section{Results}
+        The peaks in energy were determined to be at
+            \[\qty{16.6}{\eV}, \quad \qty{17.41}{\eV}, \quad \qty{19.58}{\eV}\]
+        As there was an offset in the currents caused by various factors, like resistance in the gas, premature acceleration/decelleration of the particles by glancing collisions on other particles, temperature gradient etc. the differences between the peaks was used instead of the raw values. The known differences were determined to be 
+            \begin{table}
+                \centering
+                \begin{tabular}{|c|c|c|c|}
+                    \hline
+                    State difference & Helium & Neon & Measured \\
+                    $2 - 1$ & $\qty{0.8}{\eV}$ & $\qty{1.54}{\eV}$ & $\qty{0.81}{\eV}$ \\
+                    $4 - 2$ & $\qty{2.1}{\eV}$ & $\qty{1.64}{\eV}$ & $\qty{2.17}{\eV}$ \\
+                    \hline
+                \end{tabular} \\
+                Differences in the amount of energy at each energy level.
+            \end{table}
+            Based on the table above the differences for helium strongly coorelate with the unkown gas. Additionally, the graph produced from the measured data strongly correlates with the accepted graph for this piece of apparatus. (3B Scientific)$^{[2]}$
+        \subsection{Calibration factor}
+            Taking the average of how far each measured value was off from the accepted value:
+            \begin{gather*}
+                c = \frac {P_{1M} - P_{1A} + P_{2M} - P_{2A} + P_{5M} - P_{5A}}{3} \\
+                c = \frac {\abs{\qty{16.6}{\eV} - \qty{19.82}{\eV}} + \abs{\qty{17.41}{\eV} - \qty{20.62}{\eV}} + \abs{\qty{19.58}{\eV} - \qty{22.72}{\eV}}} 3 = +\qty{3.19}{\eV}
+            \end{gather*}
+            The electron energy for $V_i$ is, on average $\qty{3.19}{\eV}$.
+        \subsection{FWHM}
+            From peak 1 the FWHM was found to $\qty{0.5}{\eV}$ from the points $(16.3, 2.3)$ and $(16.8, 2.3)$.
+    \section{Error analysis}
+        The current passing through the filament fluctuated slightly, the amperage measurment on the PSU had an error of $\pm\qty{1}{mA}$. The $\qty{30}{\V}$ PSU had an error of $\pm\qty{10}{\mV}$. Depending on the resolution the microvoltmeter's error was either $\qty{0.1}{nA}$ or $\qty{0.5}{nA}$. At smaller resolutions it could not be read t an accuracy any smaller then $\qty{0.5}{\nA}$, leading to several repeated values. Had a nano-ammeter with a more accurate scale been used then the result could've been narrowed down further. Additionally, two of the peaks could not be resolved due to the limited accuracy on the scale. 
+    \section{Discussion}
+        As mentioned had a microvolt meter with better scaling been used then the results of the experiment could've been determined more accurately.
+
+    \section{Conclusion}
+        The gas within the critical potential apparatus was determined by measuring the current given by accelerated electrons after they non-elastically collided with gaseous atoms. The gas inside of the apparatus was determined to be helium as it's peaks closely matched what was expected. The peaks were found to be at 
+            \[\qty{16.6(0.01)}{\eV}, \quad \qty{17.41(0.01)}{\eV}, \quad \qty{19.58(0.01)}{\eV}\]
+        for P1, P2 and P5 respectively.
 \section{References}
 \begin{enumerate}
-    \item
+    \item Jim Clark, 2023, \emph{Atomic Orbitals}, Libretexts Chemistry
+    \item 3B Scientific, \emph{UE502050: Critical Potentials}
 \end{enumerate}
 \end{document}
