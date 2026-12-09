@@ -1,0 +1,45 @@
+\documentclass{article}
+\usepackage{style}
+
+\title{Experiment 2 - Thermal properties}
+\author{Daire O'Brien - 24365676}
+\begin{document}
+\maketitle
+    \section{Aim}
+        This experiment aims to determine the temperature coefficients of resistance of copper and a sample of a semiconductor using a Wheatstone bridge.
+    \section{Background}
+        \subsection{Wheatstone bridge}
+            A wheatstone bridge consists of 4 resistors, aranged as two sets of two resistors in series parallel to each other, with a galvenometer measuring across the two arms. By using 3 resistors of known resitance it is possible to accurately determine the resistance of some unkown component by balancing the current accross the bridge. 
+        \subsection{Resistance changes in semi-conductors and metals}
+            The main reason the resistance becomes greater in metals is because of additional "flow restrictions." The vibrating atoms make it harder for the electrons to travel through the material. For a semiconductor, the additional energy decreases the amount of energy needed for it to jump between atoms. [1]
+
+\section{Method}
+    \subsection{Part 1}
+        The thermocouple and copper coil was placed in a hot water bath at roughly $\qty{60}{\degreeCelsius}$ and a magnetic stirrer was tuned on. 
+        The apparatus was wired such that $R1 = \qty{1}{k\ohm}$, $R_2 = \qty{100}{k\ohm}$, $R_3$ was connected to the copper coil and $R_4$ to the resistor box. The voltage across the bridge was balanced by adjusting the resistor box until the multimeter read 0. Using a syringe, hot water was removed from the water bath. Until the temperature changed. The resistor box was then adjusted until the multimeter read 0 again. This was repeated until the water was roughly at room temperature. 
+    \subsection{Part 2}
+        The thermocouple was placed into a hot water bath at roughly $\qty{60}{\degreeCelsius}$ and was connected to the multimeter set to measure resistance. The temperature was graudaully decreased by removing hot water with a syringe and replacing it with cooler water. Measurements of the temperature and resistance were taken every $\qty{5}{\degreeCelsius}$.
+    \section{Results}
+        The value of $\alpha$, which was determined by the formula
+            \[\alpha = \frac 1 R_0 \deriv R T\]
+        Where $R_0$ was chosen around the midpoint of the measured values and $\deriv R T$ was found using excel's LINEST formula, was found to be
+            \begin{gather*}
+                \alpha = \frac 1 {\qty{3.88}{\ohm}} \cdot \qty{0.0133}{\ohm\per K} = 0.00343
+            \end{gather*}
+        The value of $E_g$ was found to be $\qty{1.092E-19}{\J}$ from the formula $\frac {\ln R}{T} = E_g \cdot 2k$. A was found to be $e^{-4.74} = 0.0087$
+
+        From LINEST, the error on $\deriv R T$ was $\qty{0.0027}{\ohm \per K}$ and the error on $\frac {\ln R}{T}$ was $\pm\qty{17}{\per\K}$.
+    \section{Discussion}
+        The temperature was continuously dropping, which may have led to a missmatch between the temperature value recorded and resistance as neither value could be "frozen." \\
+        The thermal coefficient for copper was found to be $0.343\%$, which is close to the expected value of $0.393\%$. [2] The difference in value may have been due to a few factors, like the afforementioned discrepency between the measurment times, but also due to innacuracies in the making of the resistors, extra resistance caused by the crocodile plugs, thin cables, etc. Because the temperature increases the amount of thermal vibration in the material it discrupts the "flow" of electrons.
+
+        The semiconductor was found to be likley made of silicon. based on silicon's accepted band gap of $\qty{1.14}{\eV} [3]$ and the discovered band gap of $\qty{1.18}{\eV}$. Because the higher temperature increases the energy of the system it reduces the amount of energy needed for an electron to move through the different bands.
+    \section{Conclusion}
+        By measuring the resistance of a sample of copper wire in water of deacreasing temperature the thermal coefficient for copper was found to be $\qty{0.343}{\per\K}$, which is close to the accpted value of $\qty{0.393}{\per K}$. By preforming the same measurement directly using a multimeter the resistance of a silicon semiconductor was determined, and thus the band gap could be determined as $\qty{1.14}{\eV}$, which is close to the accpted value of $\qty{1.18}{\eV}$.
+\section{References}
+\begin{enumerate}
+    \item Marc Laclear, 2023, "Why Does Electrical Resistance Increase with Temperature?"
+    \item Redcrab software, "Temperature Coefficients of Resistance Materials, https://www.redcrab-software.com/en/calculator/electrics/temperature-coefficient-table
+    \item Streetman, Ben G.; Sanjay Banerjee, 2000, "Solid State electronic Devices"
+\end{enumerate}
+\end{document}
