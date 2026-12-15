@@ -1,0 +1,43 @@
+\documentclass{article}
+\usepackage{style}
+
+\title{Experiment 11 - Thermal efficiency}
+\author{Daire O'Brien - 24365676}
+\begin{document}
+\maketitle
+\section{Background}
+    \subsection{Peltier Coolers}
+        Peltier coolers are devices that are either capable of moving heat from one side of itself or producing a voltage when there is a difference in temperature accross it. They work due to the fact that electrons at higher temperatures will have higher energies, leading them to naturally flow to the colder side of the material. By putting in alternating channels of p and n type semiconductors, heat can be transferred from either side of the semiconductor. The exact thermal efficiency of a peltier cooler is determined by it's Coefficient of Performance (CoP) (Meerstetter Engineering, 2026)$^{[1]}$, however their efficiency is often $<10\%$.Despite this, they see extensive use in areas where servicing might be difficult or impossible. As other types of heat pump rely on mechanical parts (i.e a vapor compression loop which relys on a compressor) and Peltier coolers do not they can last far longer. Because of this they're almost always used in Radio-isotope thermoelectric generators, like those on satelites, rovers and remote radio/weather stations. 
+    \section{Method}
+        \begin{enumerate}
+            \item The apparatus was wired as according to fig 1. Ice was added to cool the water.
+            \item The power supply was turned on. The peristaltic pump voltage was set to $\qty{12}{\V}$. The heater voltage was set to $\qty{4}{\V}$. 
+            \item The voltage across the power supply and the $\qty{2}{\ohm}$ load resistor was measured. The resistance across the thermocouple and the current through the circuit was measured as well. 
+            \item The heater voltage was increased by approximately $\qty{0.5}{\V}$ a.
+            nd allowed to settle for $\qty{1}{minute}$. The values above were measured again. This was repeated until the heater voltage reached $\sim \qty{5}{\V}$.
+        \end{enumerate}
+    \section{Results}
+        The Peltier thermal efficiency was found to range from $0.00038 (0.38\%)$ and $0.00024 (0.24\%)$. This differed from the expected value of roughtly $1.96\%^{[2]}$. Adjusting the values such that the manual's maximum carnot efficiency matched our maximum carot efficiency a ratio of 
+            \[r = \frac {e_{\text{Carnot, ours}}}{e_{\text{Carnot, theirs}}} = \frac {5.42\%}{17.13\%} = 0.316\% \]
+        was found. The adjusted expected value then determined to be $0.62\%$, which agrees better with our determined value. The difference in values was expected as the Cornot efficiency is always higher then the actual efficiency of an engine because of other physical effects (heat loss through the surrounding material etc.)
+    \section{Discussion \& Error analysis}
+        There were numerous potential loses were found to be in the apparatus. The power supply only had a range of $\qty{4}{\V}$ to $\qty{6}{\V}$, compared to the reccommended range of $\qty{2}{\V}$ to $\qty{10}{\V}$. The water couldn't be kept at exactly the same temperature. The minimum time between measurements was $\qty{1}{min}$, compared to a reccommended $\qty{5}{min}$ to $\qty{10}{min}$. Additionally, all the values could not be taken down in the same time interval. As some changed rapidly this may be innaccurate. No quantitative error has been included as it was determined that there was more error in other parts of the experiment then in the multi-meters.
+        \begin{enumerate}
+            \item From the graph, the Carnot efficiency is always higher then the actual efficiency.
+            \item The Carnot efficiency increases as the temperature difference increases, complying with theory.
+            \item The actual efficiency also increases as the temperature difference increases.
+            \item The percentage of actual energy available as electricity is roughly $10\%$. 
+            \item As mentioned previously, Peltier devices are used when the given object cannot be serviced, therefore increasing it's service life at the cost of inefficency while decreasing mechanical complexity.
+        \end{enumerate}
+        The Carnot and real efficiencies decreased against $\frac 1 {T_h}$. The cold reseviour did not remain at a constant temperature, as:
+        \par The heated water was being pumped back into the water reseviour.
+        \par The water was uninsulated and not covered, meaning heat was absorbed from the air.
+        \par The raw temperature was not able to be measured directly, meaning that the temperature changed slightly as it warmed up and was manually cooled down.
+    \section{Conclusion}
+        By measuring the load accross a resistor the efficiency of a Peltier device could be measured. An efficiency of roughly $0.38\%$ was found, which is close to an expected value of $0.62\%$ and correctly under the minimum Carnot efficiency of $3.46\%$.
+    \section{References}
+    \begin{enumerate}
+        \item Meerstetter Engineering GmbH, 2026, \emph{Peltier Element Efficiency}, https://www.meerstetter.ch/customer-center/compendium/71-peltier-element-efficiency
+        \item Pasco Scientific, 1991, \emph{Instruction Manual and Experiment Guide for the PASCO scientific Model TD-8565}
+    \end{enumerate}
+\end{document}

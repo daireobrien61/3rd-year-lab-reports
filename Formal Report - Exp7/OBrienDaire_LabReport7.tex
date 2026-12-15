@@ -53,9 +53,16 @@ Experiment preformed on October 21, 2026}
         \subsection{Background}
             In 1879, based on the work by André-Marie Ampére and James Maxwell, physicist Edwin Hall investigted how magnetic fields interacted with an electrical current in a conductor. He proposed that 
                 \[E' \propto Mv\]
-            where $E' = V$, $M = \abs{\vec B}$ and "$v$ is the velocity of the electricity in the [object]". \reference{OriginalPaper}{E. H. Hall}{1879}
-
-        \subsection{Theory}
+            where $E' = V$, $M = \abs{\vec B}$ and "$v$ is the velocity of the electricity in the [object]".\footnote{At the time the electron had only been theorized, it wasn't formally discovered until 1897.} \reference{OriginalPaper}{E. H. Hall}{1879}
+            Modern formulations of the equation state it as 
+               \begin{equation}
+                    V_H = \frac{I_x B_z}{n_e t e}
+               \end{equation} 
+            where $I_x$ is the current through the conductor, $B_z$ is the magnetic field, $n_e$ is the number of electrons, $t$ is the thickness of the material and $e$ is the charge of an electron. The term $n_e t e$ specifically describes the charge density in the conductor. The Hall effect describes how electrons accumulate on one side of a material in the presence of a magnetic field.
+        \subsection{Applications}
+            In most general appplications a Hall effect sensor consists of a Hall element (the part used in the experiment) and an op-amp. As the Hall sensor doesn't rely on mechanical parts it's often used in areas that experience constant mechanical stress but still needs perscise measurement, for example a rotary encoder on the end of a motor, joysticks, door sensors etc. \\~\\
+            
+            Outside of sensors the Hall effect can be used in spacecraft as RCS (Reaction control system) thrusters instead of more traditional gas-based thrusters. As they are 
             
 
     \section{Experiment}
@@ -68,6 +75,11 @@ Experiment preformed on October 21, 2026}
             \begin{enumerate}
                 \item The apparatus was wired together as in [REFERENCE]. The voltmeter was wired in series with the top pin of the Hall element. The bottom pin of the element was wired into the negative end of the power supply. 
                 \item The sensor PSU was turned on and set to $\qty{0}{\V}$. The electrogmatnet's PSU was set to $\qty{1}{\A}$. 
+                \item Using a gaussmeter, the strength of the magnetic field was recorded.
+                \item The Hall element's PSU was set to $\qty{4}{\mA}$. This value alongside the voltage accross the Hall element was recorded.
+                \item Step 4 was repeated 10 times in steps of $\qty{4}{\mA}$ until the total amperage was $\qty{40}{\mA}$.
+                \item The electromagnet's PSU was set to $\qty{2}{\A}$ and it's magnetic field strength was recorded. The previous set of measurments was repeated.
+                \item This was again repeated for the electromagnet's PSU at $\qty{3}{\A}$.
             \end{enumerate}
     \section{Results}
         \begin{table}[!ht]
