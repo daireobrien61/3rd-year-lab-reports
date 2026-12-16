@@ -1,4 +1,4 @@
-\documentclass{article}[12pt]
+\documentclass{article}[11pt]
 
 % The format and core structure of this document is ripped directly from my second year lab report.
 
@@ -19,6 +19,7 @@
 \usepackage{multicol}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{listings}
+\usepackage{csvsimple}
 
 \graphicspath{{./images/}}
 \pdfoutput=1
@@ -62,13 +63,15 @@ Experiment preformed on October 21, 2026}
         \subsection{Applications}
             In most general appplications a Hall effect sensor consists of a Hall element (the part used in the experiment) and an op-amp. As the Hall sensor doesn't rely on mechanical parts it's often used in areas that experience constant mechanical stress but still needs perscise measurement, for example a rotary encoder on the end of a motor, joysticks, door sensors etc. \\~\\
             
-            Outside of sensors the Hall effect can be used in spacecraft as RCS (Reaction control system) thrusters instead of more traditional gas-based thrusters. As they are 
+            Outside of sensors the Hall effect can be used in spacecraft as RCS (Reaction control system) thrusters instead of more traditional gas-based thrusters. Because they accelerate the gas before using it as thrust they use far less fuel then conventional thrusters, at the cost of requiring far more electrical power and system complexity.
             
 
     \section{Experiment}
         \subsection{Apparatus}
             \begin{itemize}
-                \item 
+                \item $\qty{56}{\V}$ desktop power supply (TTI EL561)
+                \item $\qty{3}{\A}$ power supply (Trio PR-602A)
+                \item Unilab Germanium Hall Effect Wafer
             \end{itemize}
 
         \subsection{Method}
@@ -104,7 +107,7 @@ Experiment preformed on October 21, 2026}
         
     \addcontentsline{toc}{section}{Notes}
     \section*{Notes}
-        No generative AI was used in the creation
+        No generative AI was used in the creation of this report. 
     \addcontentsline{toc}{section}{References}
     \section*{References}
     %https://tex.stackexchange.com/questions/42905/enumerated-list-with-square-brackets
