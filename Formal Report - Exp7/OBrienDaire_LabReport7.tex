@@ -39,17 +39,16 @@
 
 \newcommand{\uhref}[2]{\href{#1}{\underline{#2}}} % For directly linking to websites.
 \newcommand{\reference}[3]{(#2, #3)\textsuperscript{\ref{#1}}} % For doing Harvard style referencing. Label should go at the bottom, reference at value being referenced.
-\newcommand{\thlineA}{\hline ~ & ~ & ~ & ~ & ~ \\[-2ex] } % The values in the table get squished when using the regular hline, this adds a small bit of extra space at the top by adding a phantom row with negative bottom spacing.
-\newcommand{\thline}{\hline ~ & ~ & ~ & ~ \\[-2ex] }
 \DeclarePairedDelimiter{\abs}{\lVert}{\rVert}
 
-\title{Determining the number of charge carriers in a Hall element}
+\title{Determining the number of charge carrier density in a Germanium Hall element}
 \author{Daire O'Brien \\ Department of Physics, NUIM Maynooth \and Edward Reid \\ Department of Physics, NUIM Maynooth}
 \date{Document last compiled \today \\
 Experiment preformed on October 21, 2026}
 \begin{document}
     \maketitle
     \section*{Abstract}
+        The Hall effect describes the pull of electrons in a charge carrier due to a magnetic field. By measuring the Hall voltage produced by an Hall element in an magnetic field the charge density of the element's material could be determined. The Hall coefficient was found to be $\qty{1.00E-4}{\m^3\per\C}$ and the charge density $\qty{6.212(0.25)E20}{Electrons\per\m^3}$.
     \section{Introduction}
         \subsection{Background}
             In 1879, based on the work by André-Marie Ampére and James Maxwell, physicist Edwin Hall investigted how magnetic fields interacted with an electrical current in a conductor. He proposed that 
@@ -218,12 +217,12 @@ Experiment preformed on October 21, 2026}
                 Sum of squares & $2.78E-03$ & $6.70E-05$ & Residual sum of squares  \\
                 \hline
             \end{tabular}
-            \caption{Excel's LINEST function ran on the hall voltage and current values from \ref{results:3A_adjusted}}\label{results:linest1A}
+            \caption{Excel's LINEST function ran on the hall voltage and current values from \ref{results:3A_adjusted}}\label{results:linest3A}
         \end{table}
         \begin{figure}[!ht]
             \centering
             \includegraphics[width = 0.7\textwidth]{graph}
-            \caption{Graph of the current passing through the hall element vs. the generated hall voltage}\label{results:linest3A}
+            \caption{Graph of the current passing through the hall element vs. the generated hall voltage}\label{graph}
         \end{figure}
         \FloatBarrier
         The command used to generate the tables \ref{results:linest1A}, \ref{results:linest2A} and \ref{results:linest3A} was
@@ -235,22 +234,27 @@ Experiment preformed on October 21, 2026}
                 T = \qty{1}{\mm} \\
                 R_H = \frac {V_H T}{I B} \\
                 R_{H(\qty{1}{\A})} = \qty{0.8723}{\V\per\A} \cdot \frac {\qty{0.001}{\m}}{\qty{0.0739}{\T}} \\
-                R_{H (\qty{1}{\A})} = \qty{1.18E-2}{\C} \\~\\
+                R_{H (\qty{1}{\A})} = \qty{1.18E-2}{m^3\per\C} \\~\\
                 R_{H(\qty{2}{\A})} = \qty{1.214}{\V\per\A} \cdot \frac {\qty{0.001}{\m}}{\qty{0.1215}{\T}}
-                R_{H (\qty{2}{\A})} =\qty{9.92E-3}{\C} \\~\\
+                R_{H (\qty{2}{\A})} =\qty{9.92E-3}{m^3\per\C} \\~\\
                 R_{H(\qty{3}{\A})} = \qty{1.257}{\V\per\A} \cdot \frac {\qty{0.001}{\m}}{\qty{0.1505}{\T}} \\
-                R_{H(\qty{3}{\A})} = \qty{8.352E-3}{\C}
+                R_{H(\qty{3}{\A})} = \qty{8.352E-3}{m^3\per\C}
             \end{gather*}
-        The average was then taken to get a value for $n$.
+        The average was then taken to get a value for $n$. test test test
             \begin{gather*}
-                R_{H \ AVG} = \frac {\qty{1.18E-2}{\C} + \qty{9.92E-3}{\C} + \qty{8.352E-3}{\C}} 3\\
-                = \qty{0.01004}{\C} \\
-                n = \frac {q}{R_H} \\
-                n = \frac 1 {\qty{1.602E-19}{\C}\cdot \qty{0.01004E-3}{\C}} = \num{6.212E20}
+                R_{H \ AVG} = \frac {\qty{1.18E-2}{m^3\per\C} + \qty{9.92E-3}{m^3\per\C} + \qty{8.352E-3}{m^3\per\C}} 3\\
+                = \qty{0.01004}{m^3\per\C} \\
+                n = \frac {1}{eR_H} \\
+                n = \frac 1 {\qty{1.602E-19}{\per\C}\cdot \qty{0.01004E-3}{\per\C}} = \num{6.212E20}
             \end{gather*}
         \subsection{Error Analysis}
             \subsubsection{Quantitative}
-                The multimeter used was an AM-520-EUR from Amprobe, and has a listed current and voltage measurment error of $\pm1.2\%$\reference{MultimeterError}{Beta-Amprobe}{2018} for the range of measurments we took. The gaussmeter used to measure the magnetic field was a Hirst GM07 Handheld Gaussmeter, and had a listed measurment error of $\qty{100}{\micro\T}$\reference{GaussmeterError}{HIRST}{2015} within the measurment range.
+                The multimeter used was an AM-520-EUR from Amprobe, and has a listed current and voltage measurment error of $\frac {\Delta V}{V} = \frac {\Delta I}{I} = 1.2\%$\reference{MultimeterError}{Beta-Amprobe}{2018} for the range of measurments we took. The gaussmeter used to measure the magnetic field was a Hirst GM07 Handheld Gaussmeter, and had a listed measurment error of $\Delta B = \qty{100}{\micro\T}$\reference{GaussmeterError}{HIRST}{2015} within the measurment range. Using the error on the quaderature formula, 
+                            \begin{gather*}
+                                \Delta n = n \sqrt{\left(\frac {\Delta V}{V}\right)^2 + \left(\frac {\Delta B}{B}\right)^2 + \left(\frac {\Delta I}{I}\right)^2} \\
+                                \Delta n = \num{6.212E20} \sqrt{0.012^2 + \left(\frac {\qty{100}{\micro\T}}{\qty{73.9}{\mT}}\right)^2 + 0.012^2} \\
+                                \Delta n = \num{2.5E19} \text{ Electrons}
+                            \end{gather*}
             \subsubsection{Qualitative}
                 There were a number of potential sources of error for the magnetic field readings that were not taken into account.
                 \begin{enumerate}
@@ -265,11 +269,13 @@ Experiment preformed on October 21, 2026}
                 \end{figure}
                 \footnotetext{Effect has been exaggerated for illustration purposes, not to scale.}
     \section{Discussion}
-       
+       As mentioned in the error analysis a more accurate method to position the gaussmeter, the Hall element and the electromagnet relative to each other could have been used to more accurately determine the results. \par
+       In figure \ref{graph}, while a linear fit apperas to match the data the lines do appear to be non-linear, becoming more visible at higher currents. This could indicate that there are additional effects present in the electromagnet. As the final points for the 3A and 2A graphs appear to almost line up, it could inidcate that there's some sort of physical limit present in the electromagnet. More experimentation would be required. \par
+       The average Hall coefficient of germanium was found to $\qty{0.01004}{m^3\per\C}$, which differs from the accepted value of $\qty{0.0224}{\m^3\per\C}$\reference{acceptedValue}{Bilya, Abdulkarim}{2016}. The reason these values differ is that the Hall element is likely almost pure Germanium, whereas the accepted value is specifically for a p-type Germanium crystal. There doesn't appear to be any reference manual for the specific sample used to coorberate this.
     \section{Conclusion}
-        
+        By measuring the Hall voltage produced by an Hall element in an electromagnet the charge density of the element's material could be determined. The Hall coefficient was found to be $\qty{1.00E-4}{\m^3\per\C}$ and the charge density $\qty{6.212(0.25)E20}{Electrons\per\m^3}$. This doesn't agree with the expected value due to the reason listed above.
     \section*{Notes}
-        No generative AI was used at any stage in the creation of the report, graphs, diagrams etc. 
+        No generative AI was used at any stage in the creation of the report, graphs, diagrams etc. Report changelog available \uhref{https://github.com/daireobrien61/3rd-year-lab-reports/tree/main/Formal\%20Report\%20-\%20Exp7}{on Github}. Apologies for the delay in submitting the report, I had quite severely mismanaged my time.
     \section*{References}
     %https://tex.stackexchange.com/questions/42905/enumerated-list-with-square-brackets
         \begin{enumerate}[label={[\arabic*]}]
@@ -278,5 +284,6 @@ Experiment preformed on October 21, 2026}
             \item \label{GaussmeterError} HIRST Magnetic Instruments, 2015, \emph{GM07/GM08 GAUSSMETER OPERATING MANUAL}
             \item \label{wheatstonePaper} Wei, Rongshan \& Guo, Shizhong \& Yang, Shanzhi, 2017, \emph{Low-Power CMOS Integrated Hall Switch Sensor}, Active and Passive Electronic Components. 2017. 1-9. 10.1155/2017/5375619. 
             \item \label{hallCoefficient} Chin Trento, 2025, \emph{Hall Coefficient: Theory, Coefficient, and Applications}, accessed at https://www.samaterials.com/content/hall-coefficient-theory,-coefficient,-and-applications.html
+            \item \label{acceptedValue} Musa Abubakar Bilya, Auwal Abdulkarim, 2016, \emph{Determination of the Hall Coefficient and Mobility of a Germanium Crystal (N and P Type), using the Hall Voltage Developed Across the Sample Material}, International Journal for Scientific Research \& Development| Vol. 4, Issue 02, 2016 | ISSN (online): 2321-0613
         \end{enumerate}
 \end{document}
