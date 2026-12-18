@@ -61,7 +61,7 @@ Experiment preformed on October 21, 2026}
                \end{equation} 
             where $I_x$ is the current through the conductor, $B_z$ is the magnetic field, $n_e$ is the number of electrons, $t$ is the thickness of the material and $e$ is the charge of an electron. The term $n_e t e$ specifically describes the charge density in the conductor. The Hall effect describes how electrons accumulate on one side of a material in the presence of a magnetic field.
         \subsection{Applications}
-            In most general appplications a Hall effect sensor consists of a Hall element (the part used in the experiment) and an op-amp. As the Hall sensor doesn't rely on mechanical parts it's often used in areas that experience constant mechanical stress but still needs perscise measurement, for example a rotary encoder on the end of a motor, joysticks, door sensors etc. \\~\\
+            In most general appplications a Hall effect sensor consists of a Hall element and an op-amp. As the Hall sensor doesn't rely on mechanical parts it's often used in areas that experience constant mechanical stress but still needs perscise measurement, for example measuring the angle of a motor, joysticks, door sensors etc. \\~\\
             
             Outside of sensors the Hall effect can be used in spacecraft as RCS (Reaction control system) thrusters instead of more traditional gas-based thrusters. Because they accelerate the gas before using it as thrust they use far less fuel then conventional thrusters, at the cost of requiring far more electrical power and system complexity.
             
@@ -87,9 +87,17 @@ Experiment preformed on October 21, 2026}
     \section{Results}
         \begin{table}[!ht]
             \centering
-            \begin{tabular}[center]{|c|c|c|c|}
-
-            \end{tabular}
+            \small
+                \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+                    \hline
+                    $I_EM$ & $\qty{1}{\A}$ & Magnetic Field strength & $73.9$ & mT & \multicolumn{7}{c|}{~} \\
+                    \hline
+                    $V_B$ [V] & $0$ & $1.8$ & $3.7$ & $5.5$ & $7.4$ & $9.2$ & $11.1$ & $13$ & $14.8$ & $16.7$ & $18.7$  \\
+                    \hline
+                    $V_H$ [mV] & $0$ & $-3.6$ & $-7.2$ & $-10.6$ & $-14.6$ & $-18.4$ & $-22$ & $-25.6$ & $-29.3$ & $-31.5$ & $-33.7$  \\
+                    \hline
+                    IA [mA] & $0$ & $4$ & $8$ & $12$ & $16$ & $20$ & $24$ & $28$ & $32$ & $36$ & $40$
+                \end{tabular}
             \caption{Constants and accepted values}\label{constants}
         \end{table}
         \subsection{Part 1}

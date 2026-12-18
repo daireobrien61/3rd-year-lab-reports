@@ -14,7 +14,7 @@
                 \item AC resonance
             \end{itemize}
     \section{Background}
-        By changing the magnetic field in a conductor an electric current can be induced. The faster the field is changing the greater the current generated. By rotating a magnet in the presence of conductive coils, or by rotating conductive coils in the presence of a magnet a basic form of generator can be made. Because the magnet has two poles the magnetic fields oscillates between a negative and positive value. This causes the current to oscillate direction. As the oscillating current
+        By changing the magnetic field in a conductor an electric current can be induced. The faster the field is changing the greater the current generated. By rotating a magnet in the presence of conductive coils, or by rotating conductive coils in the presence of a magnet a basic form of generator can be made. Because the magnet has two poles the magnetic fields oscillates between a negative and positive value. This causes the current to oscillate direction. Because the current oscillates the average current $I_{rms}$ is lower. As the power lost in a conductor is directly proportional to it's current this means that high voltage AC transmission has lower losses then DC for the same voltage and equivelant voltage. Within most electronics however, AC is rectified into DC for easier use in electronics.  
     \section{Method}
         \subsection{Part 1}
             \begin{enumerate}
@@ -44,14 +44,33 @@
             \end{enumerate}
     \section{Results}
             \subsection{Part 1}
-                A directly linear realtion was found between $V_{RMS}$ and  $I_{RMS}$. The ratio between $V$ and $I$ was found to be 660.
+                A directly linear realtion was found between $V_{RMS}$ and  $I_{RMS}$. The ratio between $V$ and $I$ was found to be 660. The frequency of the Irish mains power grid was found to be roughly $\qty{50}{\Hz}$, which aggrees with the currently measured value provided by the power company of $\qty{50(0.03)}{\Hz}^{[0]}$
             \subsection{Part 2}
                 While there was a linear relation between $V_{RMS}$ and $I_{RMS}$, the value of the inductance was found to be $L = \qty{157}{\H}$, which disagreees with the inductance that was actually configured.
             
             \subsection{Part 3}
-                The relation betwee $R^2$ and $Z^2$ was found to be linear. Despite taking the resistance from the inductance box into account th
+                The relation betwee $R^2$ and $Z^2$ was found to be linear. Despite taking the resistance from the inductance box into account the inductance was calculated as $\qty{0.9}{\H}.$ The actual value of the inductance was $\qty{0.5}{\H}$. 
+
+            \subsection{Part 5}
+                The peak resonance was found when the input signal was roughly $\qty{4.32}{\Hz}$ and the current $\qty{38.81}{\mA}$. 
+    \section{Error analysis}
+        The multimeter had an error of $1.2\%^{[1]}$ for all voltage, resistance and current measurments. The $R^2$ measuments for the 3 linear graphs were either 1 or within $0.001$ of 1, meaning all included were strongly linearly related. The linest errors for all graphs were 2-3 orders of magnitude smaller then the measured value. Listed errors for all value box values were $1\%$.
+        \subsection{Poor measurment of the inductance}
+            The resistances of the resistance box were re-taken from their marked values and came in within $\qty{1}{\ohm}$ of what was marked. The resistance of the resistor attached to the inductance decade box was determined to be consistantly $\qty{519}{\ohm}$. It is unclear exactly why the value is almost twice the listed value.
+    \section{Discussion}
+        With more time the values for Part 3 could've been recalculated or the source of error determined. Additionally, a signal generator with finer adjustment could've been used to more accurately determine the peak for part 5. The exact location of the peak was highly sensitive, so additional precautions should've been taken to ensure that the apparatus wasn't moved, that cables stayed in consistant contact with their sockets etc. While the oscilloscope showed the mains frequency oscillating slightly under $\qty{50}{\Hz}$, eirgrid currently show the grid's frequency slightly faster then $\qty{50}{\Hz}$. Because this is a live value, this would indicate that there is slightly more electricity produced by the various power companies rather then a sligth power deficit.
+    \section{Conclusion}
+            By:
+                \begin{enumerate}
+                    \item using a capacitance box, transformer and multimeter the voltage-current relation for capacitance could be verified.
+                    \item using an inductance decade box the voltage-current relation for inductance was found to be linear however, because of the resistors within the decade box, a back calculation of $L$ could not be done. This was expected.
+                    \item using an inductance decade box and a resistance decade box, the voltage-current relation was again found to be linear. Due to some unkown factor the a back-calculation of $L$ was incorrect outside of error.
+                    \item A maximum resonance frequency for the setup in the position it was in was found to peak at  $\qty{4.32}{\Hz}$. 
+                \end{enumerate}
+                Final mark - 17/20
 \section{References}
 \begin{enumerate}
-    \item whoops
+    \item Eirgrid, Live frequency dashboard, accessed at https://www.smartgriddashboard.com/all/frequency/?datefrom=16-Dec-2026+17
+    \item Amprobe, AM-520-EUR Manual, accessed at https://www.manualslib.com/manual/746617/Amprobe-Am-520-Eur.html
 \end{enumerate}
 \end{document}
