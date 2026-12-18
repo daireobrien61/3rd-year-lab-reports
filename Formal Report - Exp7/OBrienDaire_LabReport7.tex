@@ -56,27 +56,40 @@ Experiment preformed on October 21, 2026}
                 \[E' \propto Mv\]
             where $E' = V$, $M = \abs{\vec B}$ and "$v$ is the velocity of the electricity in the [object]".\footnote{At the time the electron had only been theorized, it wasn't formally discovered until 1897.} \reference{OriginalPaper}{E. H. Hall}{1879}
             Modern formulations of the equation state it as 
-               \begin{equation}
+               \begin{equation}\label{hallEquation}
                     V_H = \frac{I_x B_z}{n_e t e}
                \end{equation} 
-            where $I_x$ is the current through the conductor, $B_z$ is the magnetic field, $n_e$ is the number of electrons, $t$ is the thickness of the material and $e$ is the charge of an electron. The term $n_e t e$ specifically describes the charge density in the conductor. The Hall effect describes how electrons accumulate on one side of a material in the presence of a magnetic field.
-        \subsection{Applications}
-            In most general appplications a Hall effect sensor consists of a Hall element and an op-amp. As the Hall sensor doesn't rely on mechanical parts it's often used in areas that experience constant mechanical stress but still needs perscise measurement, for example measuring the angle of a motor, joysticks, door sensors etc. \\~\\
-            
+            where $I_x$ is the current through the conductor, $B_z$ is the magnetic field, $n_e$ is the number of electrons, $t$ is the thickness of the material and $e$ is the charge of an electron. The term $n_e t e$ specifically describes the charge density in the conductor. The Hall effect describes how electrons accumulate on one side of a material in the presence of a magnetic field. \par
+            By re-aranging equation \ref{hallEquation}, a material-dependent coefficient $R_H$ can be found, where 
+               \begin{equation}
+                    R_H = \frac 1 {n_e e} = \frac {V_H T}{IB}
+               \end{equation}
+            \reference{hallCoefficient}{Chin Trento}{2025}. The Hall coefficient describes the carrier concentration, at higher currents and in stronger magnetic fields the carrier concentration increases. 
+        \subsection{Hall sensors}
+            In most general appplications a Hall effect sensor consists of a Hall element and an op-amp. As the Hall sensor doesn't rely on mechanical parts it's often used in areas that experience constant mechanical stress but still needs perscise measurement, for example measuring the angle of a motor, joysticks, door sensors etc. As the current flowing in a conductor produces a magnetic field, the hall effect can be used for clamp ammeters that don't need to be wired directly into a circuit. \par
+            The Hall element has a similar structure to a Wheatstone bridge \reference{wheatstonePaper}{R. Wei et al}{2017} where Hall voltage is measured accross pins 1 and 3 when a bias voltage is applied between pins 2 and 4. If all of the resistors are not properly balanced the output voltage will be offset by some amount. The magnetic field effectively pulls some of the electrons from the main bias path into the detector circuitry.
+        \subsection{Other applications}
             Outside of sensors the Hall effect can be used in spacecraft as RCS (Reaction control system) thrusters instead of more traditional gas-based thrusters. Because they accelerate the gas before using it as thrust they use far less fuel then conventional thrusters, at the cost of requiring far more electrical power and system complexity.
             
-
     \section{Experiment}
         \subsection{Apparatus}
             \begin{itemize}
                 \item $\qty{56}{\V}$ desktop power supply (TTI EL561)
                 \item $\qty{3}{\A}$ power supply (Trio PR-602A)
                 \item Unilab Germanium Hall Effect Wafer
+                \item Multimeter (AM-520-EUR)
+                \item Gaussometer with probe (GM07)
+                \item Electromagnet
             \end{itemize}
 
         \subsection{Method}
+            \begin{figure}
+                \centering
+                \includegraphics[width = 0.5\textwidth]{circuitDiagram}
+                \caption{Hall element electrical diagram}\label{circuitDiagram}
+            \end{figure}
             \begin{enumerate}
-                \item The apparatus was wired together as in [REFERENCE]. The voltmeter was wired in series with the top pin of the Hall element. The bottom pin of the element was wired into the negative end of the power supply. 
+                \item The apparatus was wired together as in figure \ref{circuitDiagram}. The voltmeter was wired in series with the top pin of the Hall element. The bottom pin of the element was wired into the negative end of the power supply. 
                 \item The sensor PSU was turned on and set to $\qty{0}{\V}$. The electrogmatnet's PSU was set to $\qty{1}{\A}$. 
                 \item Using a gaussmeter, the strength of the magnetic field was recorded.
                 \item The Hall element's PSU was set to $\qty{4}{\mA}$. This value alongside the voltage accross the Hall element was recorded.
@@ -123,7 +136,7 @@ Experiment preformed on October 21, 2026}
                     Sum of squares & $1.34E-03$ & $5.35E-06$ & Residual sum of squares  \\
                     \hline
             \end{tabular}
-            \caption{Excel's LINEST function ran on the hall voltage and current values from \ref{results:1A_adjusted}}
+            \caption{Excel's LINEST function ran on the hall voltage and current values from \ref{results:1A_adjusted}}\label{results:linest1A}
         \end{table}
 
         \begin{table}[!ht]
@@ -164,7 +177,7 @@ Experiment preformed on October 21, 2026}
                     Sum of squares & $2.59E-03$ & $7.87E-06$ & Residual sum of squares  \\
                     \hline
             \end{tabular}
-            \caption{Excel's LINEST function ran on the hall voltage and current values from \ref{results:2A_adjusted}}
+            \caption{Excel's LINEST function ran on the hall voltage and current values from \ref{results:2A_adjusted}}\label{results:linest2A}
         \end{table}
 
         \begin{table}[!ht]
@@ -205,24 +218,65 @@ Experiment preformed on October 21, 2026}
                 Sum of squares & $2.78E-03$ & $6.70E-05$ & Residual sum of squares  \\
                 \hline
             \end{tabular}
+            \caption{Excel's LINEST function ran on the hall voltage and current values from \ref{results:3A_adjusted}}\label{results:linest1A}
         \end{table}
-            
+        \begin{figure}[!ht]
+            \centering
+            \includegraphics[width = 0.7\textwidth]{graph}
+            \caption{Graph of the current passing through the hall element vs. the generated hall voltage}\label{results:linest3A}
+        \end{figure}
+        \FloatBarrier
+        The command used to generate the tables \ref{results:linest1A}, \ref{results:linest2A} and \ref{results:linest3A} was
+            \begin{lstlisting}
+                LINEST(Hall voltages, currents, TRUE, TRUE)
+            \end{lstlisting}
+        The Hall coefficient was computed for each electromagnet current amount.
+            \begin{gather*}
+                T = \qty{1}{\mm} \\
+                R_H = \frac {V_H T}{I B} \\
+                R_{H(\qty{1}{\A})} = \qty{0.8723}{\V\per\A} \cdot \frac {\qty{0.001}{\m}}{\qty{0.0739}{\T}} \\
+                R_{H (\qty{1}{\A})} = \qty{1.18E-2}{\C} \\~\\
+                R_{H(\qty{2}{\A})} = \qty{1.214}{\V\per\A} \cdot \frac {\qty{0.001}{\m}}{\qty{0.1215}{\T}}
+                R_{H (\qty{2}{\A})} =\qty{9.92E-3}{\C} \\~\\
+                R_{H(\qty{3}{\A})} = \qty{1.257}{\V\per\A} \cdot \frac {\qty{0.001}{\m}}{\qty{0.1505}{\T}} \\
+                R_{H(\qty{3}{\A})} = \qty{8.352E-3}{\C}
+            \end{gather*}
+        The average was then taken to get a value for $n$.
+            \begin{gather*}
+                R_{H \ AVG} = \frac {\qty{1.18E-2}{\C} + \qty{9.92E-3}{\C} + \qty{8.352E-3}{\C}} 3\\
+                = \qty{0.01004}{\C} \\
+                n = \frac {q}{R_H} \\
+                n = \frac 1 {\qty{1.602E-19}{\C}\cdot \qty{0.01004E-3}{\C}} = \num{6.212E20}
+            \end{gather*}
         \subsection{Error Analysis}
             \subsubsection{Quantitative}
-                
+                The multimeter used was an AM-520-EUR from Amprobe, and has a listed current and voltage measurment error of $\pm1.2\%$\reference{MultimeterError}{Beta-Amprobe}{2018} for the range of measurments we took. The gaussmeter used to measure the magnetic field was a Hirst GM07 Handheld Gaussmeter, and had a listed measurment error of $\qty{100}{\micro\T}$\reference{GaussmeterError}{HIRST}{2015} within the measurment range.
             \subsubsection{Qualitative}
-            
+                There were a number of potential sources of error for the magnetic field readings that were not taken into account.
+                \begin{enumerate}
+                    \item The magnetic field was not read from the same position each time. As the detector was handheld it was difficult consitantly position the detector. This could have been negated using a stand to hold the detector arm in place.
+                    \item In addition, neither the hall element nor the detector could be placed at the exact center of the magnetic field
+                    \item The electromagnet's ends were not perfectly square and likely were slightly out of alignment along the x and y axes, leading to a magnetic field that is considerably harder to characterize. Furthermore, the gaussmeter and hall element were likely not perpendicular to the electromagnet's z axis, as seen in figure \ref{magneticField}
+                \end{enumerate}
+                \begin{figure}[!h]
+                    \centering
+                    \includegraphics[width = 0.4\textwidth]{magneticFieldIllustration}
+                    \caption{Elliptical magnetic field caused by non-symetry of x and y lengths of the conductors, along with misalignment of Hall element$^1$}\label{magneticField}
+                \end{figure}
+                \footnotetext{Effect has been exaggerated for illustration purposes, not to scale.}
     \section{Discussion}
        
     \section{Conclusion}
         
-    \addcontentsline{toc}{section}{Notes}
     \section*{Notes}
-        No generative AI was used in the creation of this report. 
-    \addcontentsline{toc}{section}{References}
+        No generative AI was used at any stage in the creation of the report, graphs, diagrams etc. 
     \section*{References}
     %https://tex.stackexchange.com/questions/42905/enumerated-list-with-square-brackets
         \begin{enumerate}[label={[\arabic*]}]
-            \item \label{OriginalPaper} ooh ee ahh ahh ahh
+            \item \label{OriginalPaper} Edwin Hall, 1879, \emph{On a New Action of the Magnet on Electric Currents}, American Journal of Mathematics Vol. 2 No. 3
+            \item \label{MultimeterError} Beta-Amprobe, 2018, \emph{AM-500-EUR Series Datasheet}, accessed at \uhref{https://synf.co/Iaeo4}{https://synf.co/Iaeo4}
+            \item \label{GaussmeterError} HIRST Magnetic Instruments, 2015, \emph{GM07/GM08 GAUSSMETER OPERATING MANUAL}
+            \item \label{wheatstonePaper} Wei, Rongshan \& Guo, Shizhong \& Yang, Shanzhi, 2017, \emph{Low-Power CMOS Integrated Hall Switch Sensor}, Active and Passive Electronic Components. 2017. 1-9. 10.1155/2017/5375619. 
+            \item \label{hallCoefficient} Chin Trento, 2025, \emph{Hall Coefficient: Theory, Coefficient, and Applications}, accessed at https://www.samaterials.com/content/hall-coefficient-theory,-coefficient,-and-applications.html
         \end{enumerate}
 \end{document}
