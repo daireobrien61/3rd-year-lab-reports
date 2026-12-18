@@ -96,13 +96,116 @@ Experiment preformed on October 21, 2026}
                     \hline
                     $V_H$ [mV] & $0$ & $-3.6$ & $-7.2$ & $-10.6$ & $-14.6$ & $-18.4$ & $-22$ & $-25.6$ & $-29.3$ & $-31.5$ & $-33.7$  \\
                     \hline
-                    IA [mA] & $0$ & $4$ & $8$ & $12$ & $16$ & $20$ & $24$ & $28$ & $32$ & $36$ & $40$
-                \end{tabular}
-            \caption{Constants and accepted values}\label{constants}
+                    IA [mA] & $0$ & $4$ & $8$ & $12$ & $16$ & $20$ & $24$ & $28$ & $32$ & $36$ & $40$ \\
+                    \hline
+                \end{tabular} \\
+                \caption{Data for the magnetic coil current of $\qty{1}{\A}$}\label{results:1A}
+                \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+                    \hline
+                    ABS(VH) [V] & $0$ & $0.0036$ & $0.0072$ & $0.0106$ & $0.0146$ & $0.0184$ & $0.022$ & $0.0256$ & $0.0293$ & $0.0315$ & $0.0337$  \\
+                    \hline
+                    IA [A] & $0$ & $0.004$ & $0.008$ & $0.012$ & $0.016$ & $0.02$ & $0.024$ & $0.028$ & $0.032$ & $0.036$ & $0.04$ \\
+                    \hline
+            \end{tabular}
+            \caption{Adjusted data with correct unit scale}\label{results:1A_adjusted}
+            \begin{tabular}{|c|c|c|c|c|}
+                \hline
+                \multicolumn{4}{|c|}{Linest (1A)}  \\
+                \hline
+                    Slope [A/V] & $8.72E-01$ & $4.18E-04$ & Offset [A]  \\
+                    \hline
+                    Slope error [A/V] & $1.84E-02$ & $4.35E-04$ & Offset error [A]  \\
+                    \hline
+                    r2 & $9.96E-01$ & $7.71E-04$ & y error [A]  \\
+                    \hline
+                    F-statistic & $2.25E+03$ & $9.00E+00$ & Degrees of freedom  \\
+                    \hline
+                    Sum of squares & $1.34E-03$ & $5.35E-06$ & Residual sum of squares  \\
+                    \hline
+            \end{tabular}
+            \caption{Excel's LINEST function ran on the hall voltage and current values from \ref{results:1A_adjusted}}
         \end{table}
-        \subsection{Part 1}
 
-        \subsection{Part 2}
+        \begin{table}[!ht]
+            \centering
+            \small
+            \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+                \hline
+                IEM & 2A & Magnetic Field strength & $121.5$ & mT & \multicolumn{7}{c|}{~} \\
+                \hline
+                VB [V] & $0$ & $1.9$ & $3.7$ & $5.6$ & $7.4$ & $9.3$ & $11.1$ & $13$ & $14.9$ & $16.7$ & $18.8$  \\
+                \hline
+                VH [mV] & $0$ & $-5.1$ & $-10.2$ & $-15.4$ & $-20.5$ & $-25.5$ & $-30.6$ & $-35.8$ & $-39.8$ & $-44.8$ & $-47.1$  \\
+                \hline
+                IA [mA] & $0$ & $4$ & $8$ & $12$ & $16$ & $20$ & $24$ & $28$ & $32$ & $36$ & $40$  \\
+                \hline
+            \end{tabular}
+            \caption{Data for the magnetic coil current of $\qty{2}{\A}$}\label{results:2A}
+            \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+                \hline
+                2A  \\
+                \hline
+                ABS(VH) [V] & $0$ & $0.0051$ & $0.0102$ & $0.0154$ & $0.0205$ & $0.0255$ & $0.0306$ & $0.0358$ & $0.0398$ & $0.0448$ & $0.0471$  \\
+                \hline
+                IA [A] & $0$ & $0.004$ & $0.008$ & $0.012$ & $0.016$ & $0.02$ & $0.024$ & $0.028$ & $0.032$ & $0.036$ & $0.04$  \\
+                \hline
+            \end{tabular}
+            \caption{Adjusted data with correct unit scale}\label{results:2A_adjusted}
+            \begin{tabular}{|c|c|c|c|c|}
+                \hline
+                    Slope [A/V] & $1.21E+00$ & $7.09E-04$ & Offset [A]  \\
+                    \hline
+                    Slope error [A/V] & $2.23E-02$ & $5.27E-04$ & Offset error [A]  \\
+                    \hline
+                    r2 & $9.97E-01$ & $9.35E-04$ & y error [A]  \\
+                    \hline
+                    F-statistic & $2.96E+03$ & $9.00E+00$ & Degrees of freedom  \\
+                    \hline
+                    Sum of squares & $2.59E-03$ & $7.87E-06$ & Residual sum of squares  \\
+                    \hline
+            \end{tabular}
+            \caption{Excel's LINEST function ran on the hall voltage and current values from \ref{results:2A_adjusted}}
+        \end{table}
+
+        \begin{table}[!ht]
+            \centering
+            \small
+            \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+                \hline
+                IEM & 3A & Magnetic Field strength & $150.5$ & mT  \\
+                \hline
+                VB [V] & $0$ & $1.9$ & $3.7$ & $5.6$ & $7.5$ & $9.3$ & $11.2$ & $13.1$ & $15$ & $16.9$ & $18.9$  \\
+                \hline
+                VH [mV] & $0$ & $-6.1$ & $-12.3$ & $-18.4$ & $-24.5$ & $-30.5$ & $-36.5$ & $-40.4$ & $-43.8$ & $-46.7$ & $-48$  \\
+                \hline
+                IA [mA] & $0$ & $4$ & $8$ & $12$ & $16$ & $20$ & $24$ & $28$ & $32$ & $36$ & $40$  \\
+                \hline
+            \end{tabular}
+            \caption{Data for the magnetic coil current of $\qty{3}{\A}$}\label{results:3A}
+            \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+                \hline
+                ABS(VH) [V] & $0$ & $0.0061$ & $0.0123$ & $0.0184$ & $0.0245$ & $0.0305$ & $0.0365$ & $0.0404$ & $0.0438$ & $0.0467$ & $0.048$  \\
+                \hline
+                IA [A] & $0$ & $0.004$ & $0.008$ & $0.012$ & $0.016$ & $0.02$ & $0.024$ & $0.028$ & $0.032$ & $0.036$ & $0.04$  \\
+                \hline
+            \end{tabular}
+            \caption{Adjusted data with correct unit scale}\label{results:3A_adjusted}
+            \begin{tabular}{|c|c|c|c|c|}
+                \hline
+                    \multicolumn{4}{|c|}{Linest (3A)} \\
+                \hline
+                Slope [A/V] & $1.26E+00$ & $2.80E-03$ & Offset [A]  \\
+                \hline
+                Slope error [A/V] & $6.50E-02$ & $1.54E-03$ & Offset error [A]  \\
+                \hline
+                r2 & $9.76E-01$ & $2.73E-03$ & y error [A]  \\
+                \hline
+                F-statistic & $3.74E+02$ & $9.00E+00$ & Degrees of freedom  \\
+                \hline
+                Sum of squares & $2.78E-03$ & $6.70E-05$ & Residual sum of squares  \\
+                \hline
+            \end{tabular}
+        \end{table}
             
         \subsection{Error Analysis}
             \subsubsection{Quantitative}

@@ -1,7 +1,7 @@
 # Helper script to convert the data from excel into seperate latex tables.
 import re
 
-with open("data_csv.csv") as file:
+with open("Experiment 7.csv") as file:
     text = file.read().split("\n") # Splits the data at each line.
     
 condition = re.compile("[^,]")
